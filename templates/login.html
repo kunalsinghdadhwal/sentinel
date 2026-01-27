@@ -144,25 +144,25 @@
             if (urlParams.get('registered') === 'true') {
                 const successDiv = document.createElement('div');
                 successDiv.className = 'success';
-                successDiv.innerHTML = '✅ Registration successful! Please log in.';
+                successDiv.innerHTML = 'Registration successful! Please log in.';
                 document.querySelector('form').insertAdjacentElement('beforebegin', successDiv);
             }
             if (urlParams.get('logout') === 'true') {
                 const successDiv = document.createElement('div');
                 successDiv.className = 'success';
-                successDiv.innerHTML = '✅ You have been logged out successfully.';
+                successDiv.innerHTML = 'You have been logged out successfully.';
                 document.querySelector('form').insertAdjacentElement('beforebegin', successDiv);
             }
             if (urlParams.get('error') === 'auth_required') {
                 const errorDiv = document.createElement('div');
                 errorDiv.className = 'error';
-                errorDiv.innerHTML = '⚠️ Please log in to access that page.';
+                errorDiv.innerHTML = 'Please log in to access that page.';
                 document.querySelector('form').insertAdjacentElement('beforebegin', errorDiv);
             }
             if (urlParams.get('error') === 'session_expired') {
                 const errorDiv = document.createElement('div');
                 errorDiv.className = 'error';
-                errorDiv.innerHTML = '⚠️ Your session has expired. Please log in again.';
+                errorDiv.innerHTML = 'Your session has expired. Please log in again.';
                 document.querySelector('form').insertAdjacentElement('beforebegin', errorDiv);
             }
         };
@@ -171,14 +171,14 @@
 <body>
     <div class="container">
         <div class="header">
-            <div class="logo">🔐</div>
+            <div class="logo">IAM</div>
             <h1>Welcome Back</h1>
             <p>Simple IAM Demo - Login</p>
         </div>
         
         {{ if .error }}
         <div class="error">
-            ⚠️ {{ .error }}
+            {{ .error }}
         </div>
         {{ end }}
         

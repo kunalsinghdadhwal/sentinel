@@ -1,8 +1,8 @@
-# 🔐 Simple IAM Demo - Identity & Access Management System
+# Simple IAM Demo - Identity & Access Management System
 
 A beginner-friendly, production-ready **Identity and Access Management (IAM)** web application built with **Go**, demonstrating core security concepts relevant to identity platforms like BalkanID, Okta, Auth0, and other enterprise identity solutions.
 
-## 📋 Project Overview
+## Project Overview
 
 This full-stack application showcases essential IAM capabilities:
 - **User Authentication**: Secure login/registration with JWT tokens
@@ -15,29 +15,29 @@ Built as a learning project to demonstrate skills relevant to **Full-Stack Engin
 
 ---
 
-## 🌟 Key Features
+## Key Features
 
 ### Core IAM Capabilities
-- ✅ **User Registration**: Create accounts with username, password, and role
-- ✅ **User Login**: Authenticate with credentials and receive JWT token
-- ✅ **Protected Dashboard**: Personalized user interface accessible only after authentication
-- ✅ **Role-Based Access Control**: Different permissions for "user" vs "admin" roles
-- ✅ **Admin Panel**: View and manage all users (admin-only feature)
-- ✅ **Integration API**: Simulate client tenant setup with API key validation
-- ✅ **Session Management**: 24-hour JWT sessions with automatic expiration
-- ✅ **Logout**: Secure session termination
+- **User Registration**: Create accounts with username, password, and role
+- **User Login**: Authenticate with credentials and receive JWT token
+- **Protected Dashboard**: Personalized user interface accessible only after authentication
+- **Role-Based Access Control**: Different permissions for "user" vs "admin" roles
+- **Admin Panel**: View and manage all users (admin-only feature)
+- **Integration API**: Simulate client tenant setup with API key validation
+- **Session Management**: 24-hour JWT sessions with automatic expiration
+- **Logout**: Secure session termination
 
 ### Security Features
-- 🔒 **Bcrypt Password Hashing**: Cost factor 12 for secure password storage
-- 🔒 **JWT Authentication**: Stateless, scalable session management
-- 🔒 **HttpOnly Cookies**: XSS attack prevention
-- 🔒 **Input Validation**: Prevent injection attacks and bad data
-- 🔒 **Error Handling**: Graceful failures without leaking sensitive info
-- 🔒 **Logging**: Audit trail of authentication events
+- **Bcrypt Password Hashing**: Cost factor 12 for secure password storage
+- **JWT Authentication**: Stateless, scalable session management
+- **HttpOnly Cookies**: XSS attack prevention
+- **Input Validation**: Prevent injection attacks and bad data
+- **Error Handling**: Graceful failures without leaking sensitive info
+- **Logging**: Audit trail of authentication events
 
 ---
 
-## 🏗️ Project Structure
+## Project Structure
 
 ```
 iam-demo/
@@ -59,7 +59,7 @@ iam-demo/
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Component | Technology | Purpose |
 |-----------|-----------|---------|
@@ -73,7 +73,7 @@ iam-demo/
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 - **Go 1.20 or higher** ([Download](https://go.dev/dl/))
@@ -99,22 +99,22 @@ iam-demo/
    ```bash
    go run main.go
    ```
-   
+
    You should see output like:
    ```
    ============================================================
-   🔐 Simple IAM Demo - Identity & Access Management System
+   Simple IAM Demo - Identity & Access Management System
    ============================================================
-   
-   📋 Project Overview:
+
+   Project Overview:
       This is a full-stack IAM demo showcasing authentication,
       authorization, and role-based access control (RBAC).
-   
-   🔗 Access Points:
-      • Home/Login:    http://localhost:8080/login
-      • Register:      http://localhost:8080/register
-      • Dashboard:     http://localhost:8080/dashboard (requires auth)
-   
+
+   Access Points:
+      - Home/Login:    http://localhost:8080/login
+      - Register:      http://localhost:8080/register
+      - Dashboard:     http://localhost:8080/dashboard (requires auth)
+
    Server starting on http://localhost:8080
    ```
 
@@ -123,9 +123,9 @@ iam-demo/
 
 ---
 
-## 🎯 How to Use
+## How to Use
 
-### 1️⃣ Register a New Account
+### 1. Register a New Account
 1. Go to http://localhost:8080/register
 2. Enter a username (3-50 characters)
 3. Enter a password (minimum 6 characters)
@@ -134,20 +134,20 @@ iam-demo/
    - **Admin**: Full access (view dashboard + user management panel)
 5. Click **Register**
 
-### 2️⃣ Login
+### 2. Login
 1. Go to http://localhost:8080/login (or click "Login here" after registration)
 2. Enter your username and password
 3. Click **Login**
 4. You'll be redirected to your protected dashboard
 
-### 3️⃣ Explore the Dashboard
+### 3. Explore the Dashboard
 - **All Users**: See personalized welcome message, role badge, session info
 - **Admin Users**: See additional "Admin Panel" section with:
   - Full list of all registered users
   - User IDs, usernames, roles, and registration timestamps
   - API integration examples
 
-### 4️⃣ Test API Endpoints (Optional)
+### 4. Test API Endpoints (Optional)
 
 **Get All Users (Admin Only)**
 ```bash
@@ -163,12 +163,12 @@ curl -X POST http://localhost:8080/integrate \
   -H "X-API-Key: demo-api-key-12345"
 ```
 
-### 5️⃣ Logout
+### 5. Logout
 Click the **Logout** button in the navbar to end your session.
 
 ---
 
-## 🎓 Learning Objectives & IAM Concepts
+## Learning Objectives & IAM Concepts
 
 This project demonstrates key skills for an **Identity Security Engineer**:
 
@@ -211,7 +211,7 @@ This project demonstrates key skills for an **Identity Security Engineer**:
 
 ---
 
-## 🔒 Security Considerations
+## Security Considerations
 
 ### Production-Ready Enhancements
 For a real-world deployment, add:
@@ -245,7 +245,7 @@ For a real-world deployment, add:
 
 ---
 
-## 🌐 Relevance to BalkanID / Identity Security Companies
+## Relevance to BalkanID / Identity Security Companies
 
 This project aligns with typical internship tasks at identity platforms:
 
@@ -260,28 +260,28 @@ This project aligns with typical internship tasks at identity platforms:
 | Session Management | **Identity Lifecycle** management |
 
 ### Skills Demonstrated
-- ✅ Backend development (Go/Gin)
-- ✅ Database modeling (GORM/SQL)
-- ✅ RESTful API design
-- ✅ Security fundamentals (auth/authz)
-- ✅ Full-stack integration (HTML templates)
-- ✅ Identity concepts (IAM, RBAC, tokens)
-- ✅ Code organization (modular architecture)
-- ✅ Documentation (this README!)
+- Backend development (Go/Gin)
+- Database modeling (GORM/SQL)
+- RESTful API design
+- Security fundamentals (auth/authz)
+- Full-stack integration (HTML templates)
+- Identity concepts (IAM, RBAC, tokens)
+- Code organization (modular architecture)
+- Documentation (this README!)
 
 ---
 
-## 🧪 Testing the Application
+## Testing the Application
 
 ### Manual Testing Checklist
-- [ ] Register a "user" account → Login → View dashboard
-- [ ] Register an "admin" account → Login → View admin panel
-- [ ] Try invalid login credentials → See error message
-- [ ] Try accessing `/dashboard` without login → Redirect to login
-- [ ] Logout → Try accessing dashboard → Redirect to login
-- [ ] Register duplicate username → See error message
+- [ ] Register a "user" account -> Login -> View dashboard
+- [ ] Register an "admin" account -> Login -> View admin panel
+- [ ] Try invalid login credentials -> See error message
+- [ ] Try accessing `/dashboard` without login -> Redirect to login
+- [ ] Logout -> Try accessing dashboard -> Redirect to login
+- [ ] Register duplicate username -> See error message
 - [ ] Test API endpoint with admin account
-- [ ] Test API endpoint with user account → See 403 Forbidden
+- [ ] Test API endpoint with user account -> See 403 Forbidden
 
 ### Using cURL for API Testing
 ```bash
@@ -301,7 +301,7 @@ curl -X GET http://localhost:8080/api/users \
 
 ---
 
-## 📂 Database Schema
+## Database Schema
 
 **Users Table** (auto-created by GORM)
 ```sql
@@ -323,7 +323,7 @@ sqlite3 users.db "SELECT id, username, role, created_at FROM users;"
 
 ---
 
-## 🛠️ Troubleshooting
+## Troubleshooting
 
 ### Port Already in Use
 ```bash
@@ -348,7 +348,7 @@ go run main.go
 
 ---
 
-## 🚀 Future Enhancements
+## Future Enhancements
 
 Potential improvements for learning/portfolio:
 1. **Email Verification**: Send confirmation emails during registration
@@ -364,7 +364,7 @@ Potential improvements for learning/portfolio:
 
 ---
 
-## 📚 Additional Resources
+## Additional Resources
 
 - [JWT.io](https://jwt.io/) - Learn about JSON Web Tokens
 - [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)
@@ -375,13 +375,13 @@ Potential improvements for learning/portfolio:
 
 ---
 
-## 📄 License
+## License
 
 This project is open-source and available under the MIT License. Feel free to use it for learning, portfolios, or as a foundation for larger projects.
 
 ---
 
-## 👨‍💻 Author
+## Author
 
 Created as a demonstration of full-stack IAM development skills for internship applications in identity security and access management.
 
@@ -389,7 +389,7 @@ Created as a demonstration of full-stack IAM development skills for internship a
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 This is an educational project, but improvements are welcome! Feel free to:
 - Report bugs or security issues
@@ -399,7 +399,7 @@ This is an educational project, but improvements are welcome! Feel free to:
 
 ---
 
-## ⭐ Project Highlights
+## Project Highlights
 
 Perfect for portfolios and interviews because it demonstrates:
 - **Security-first mindset**: Proper hashing, tokens, validation
@@ -411,7 +411,7 @@ Perfect for portfolios and interviews because it demonstrates:
 
 ---
 
-**Ready to explore identity security? Start the server and create your first user! 🚀**
+**Ready to explore identity security? Start the server and create your first user!**
 
 ```bash
 go run main.go

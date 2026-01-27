@@ -147,14 +147,14 @@
 <body>
     <div class="container">
         <div class="header">
-            <div class="logo">🔐</div>
+            <div class="logo">IAM</div>
             <h1>Create Account</h1>
             <p>Simple IAM Demo - Registration</p>
         </div>
         
         {{ if .error }}
         <div class="error">
-            ⚠️ {{ .error }}
+            {{ .error }}
         </div>
         {{ end }}
         
@@ -180,7 +180,7 @@
                     <option value="admin">Admin</option>
                 </select>
                 <div class="role-info">
-                    ℹ️ <strong>Demo Mode:</strong> In production, only existing admins can create admin accounts. 
+                    <strong>Demo Mode:</strong> In production, only existing admins can create admin accounts.
                     This is for demonstration purposes only.
                 </div>
             </div>

@@ -236,7 +236,6 @@
 <body>
     <nav class="navbar">
         <div class="navbar-brand">
-            <span>🔐</span>
             <span>IAM Demo</span>
         </div>
         <div class="navbar-user">
@@ -250,7 +249,7 @@
     
     <div class="container">
         <div class="welcome-card">
-            <h1>Welcome, {{ .username }}! 👋</h1>
+            <h1>Welcome, {{ .username }}!</h1>
             <p>
                 You are successfully logged in to the Simple IAM Demo dashboard. 
                 This demonstrates secure authentication with JWT tokens and role-based access control.
@@ -264,26 +263,22 @@
         
         <div class="stats-grid">
             <div class="stat-card">
-                <div class="stat-icon">👤</div>
                 <div class="stat-label">Your Role</div>
                 <div class="stat-value">{{ .role }}</div>
             </div>
-            
+
             <div class="stat-card">
-                <div class="stat-icon">🔒</div>
                 <div class="stat-label">Auth Method</div>
                 <div class="stat-value">JWT</div>
             </div>
-            
+
             <div class="stat-card">
-                <div class="stat-icon">⏱️</div>
                 <div class="stat-label">Session</div>
                 <div class="stat-value">24h</div>
             </div>
-            
+
             {{ if .isAdmin }}
             <div class="stat-card">
-                <div class="stat-icon">👥</div>
                 <div class="stat-label">Total Users</div>
                 <div class="stat-value">{{ len .users }}</div>
             </div>
@@ -292,7 +287,7 @@
         
         {{ if .isAdmin }}
         <div class="admin-section">
-            <h2><span>👑</span> Admin Panel - User Management</h2>
+            <h2>Admin Panel - User Management</h2>
             <p class="api-description">
                 As an administrator, you can view all registered users in the system. 
                 This demonstrates role-based access control (RBAC) - a core IAM concept.
@@ -328,7 +323,7 @@
         {{ end }}
         
         <div class="api-section">
-            <h2>🔌 Integration & API Examples</h2>
+            <h2>Integration & API Examples</h2>
             <p class="api-description">
                 This IAM system provides RESTful APIs for integration with external systems. 
                 Below are examples relevant to enterprise identity management scenarios.
@@ -356,12 +351,12 @@ curl -X POST http://localhost:8080/integrate \
             
             <h3>Key IAM Concepts Demonstrated</h3>
             <ul style="color: #666; line-height: 2; margin-top: 16px;">
-                <li>✅ <strong>Authentication:</strong> JWT-based stateless sessions</li>
-                <li>✅ <strong>Authorization:</strong> Role-Based Access Control (RBAC)</li>
-                <li>✅ <strong>Security:</strong> Bcrypt password hashing, HttpOnly cookies</li>
-                <li>✅ <strong>Access Governance:</strong> User provisioning and role management</li>
-                <li>✅ <strong>Integration:</strong> API endpoints for tenant setup (mock)</li>
-                <li>✅ <strong>Audit:</strong> Server-side logging of authentication events</li>
+                <li><strong>Authentication:</strong> JWT-based stateless sessions</li>
+                <li><strong>Authorization:</strong> Role-Based Access Control (RBAC)</li>
+                <li><strong>Security:</strong> Bcrypt password hashing, HttpOnly cookies</li>
+                <li><strong>Access Governance:</strong> User provisioning and role management</li>
+                <li><strong>Integration:</strong> API endpoints for tenant setup (mock)</li>
+                <li><strong>Audit:</strong> Server-side logging of authentication events</li>
             </ul>
         </div>
     </div>
