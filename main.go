@@ -145,10 +145,10 @@ func setupRoutes(router *gin.Engine, authHandler *handlers.AuthHandler) {
 
 // printStartupInfo displays helpful information when the server starts
 func printStartupInfo() {
-	log.Println(
-	"\n" + string('=')[:60])
+	separator := "============================================================"
+	log.Println("\n" + separator)
 	log.Println("🔐 Simple IAM Demo - Identity & Access Management System")
-	log.Println(string('=')[:60])
+	log.Println(separator)
 	log.Println("\n📋 Project Overview:")
 	log.Println("   This is a full-stack IAM demo showcasing authentication,")
 	log.Println("   authorization, and role-based access control (RBAC).")
@@ -182,7 +182,7 @@ func printStartupInfo() {
 	log.Println("   • JWT tokens expire after 24 hours")
 	log.Println("   • HttpOnly cookies prevent XSS attacks")
 	log.Println("   • In production: Use HTTPS, env vars for secrets, proper DB")
-	log.Println("\n" + string('=')[:60] + "\n")
+	log.Println("\n" + separator + "\n")
 
 	// Check if running in production mode
 	if os.Getenv("GIN_MODE") == "release" {
