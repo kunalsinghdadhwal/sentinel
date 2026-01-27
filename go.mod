@@ -3,6 +3,7 @@ module github.com/kunalsinghdadhwal/sentinel
 go 1.20
 
 require (
+	github.com/PeterTakahashi/gin-openapi v0.1.0
 	github.com/gin-contrib/cors v1.5.0
 	github.com/gin-gonic/gin v1.9.1
 	github.com/golang-jwt/jwt/v5 v5.2.0

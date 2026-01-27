@@ -12,10 +12,36 @@ import (
 	"github.com/kunalsinghdadhwal/sentinel/middleware"
 	"github.com/kunalsinghdadhwal/sentinel/models"
 	"github.com/kunalsinghdadhwal/sentinel/services"
+	openapiui "github.com/PeterTakahashi/gin-openapi/openapiui"
 	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"
 )
+
+// @title Sentinel IAM API
+// @version 1.0
+// @description Identity & Access Management API with authentication, authorization, MFA, OAuth, and API key management.
+// @termsOfService http://swagger.io/terms/
+
+// @contact.name API Support
+// @contact.email support@sentinel.local
+
+// @license.name MIT
+// @license.url https://opensource.org/licenses/MIT
+
+// @host localhost:8080
+// @BasePath /
+// @schemes http https
+
+// @securityDefinitions.apikey BearerAuth
+// @in header
+// @name Authorization
+// @description JWT Bearer token authentication
+
+// @securityDefinitions.apikey ApiKeyAuth
+// @in header
+// @name X-API-Key
+// @description API Key authentication
 
 // Configuration - loaded from environment variables
 var (
@@ -148,6 +174,14 @@ func setupRoutes(
 		})
 	})
 
+	// OpenAPI documentation with Scalar UI
+	router.GET("/docs/*any", openapiui.WrapHandler(openapiui.Config{
+		SpecURL:      "/docs/openapi.json",
+		SpecFilePath: "./docs/swagger.json",
+		Title:        "Sentinel IAM API",
+		Theme:        "dark",
+	}))
+
 	// Root redirect
 	router.GET("/", func(c *gin.Context) {
 		c.Redirect(http.StatusFound, "/login")
@@ -278,6 +312,7 @@ func printStartupInfo(oauthConfig *config.OAuthConfig, emailService *services.Em
 	log.Printf("   - Dashboard:     http://localhost:%s/dashboard\n", ServerPort)
 	log.Printf("   - Profile:       http://localhost:%s/profile\n", ServerPort)
 	log.Printf("   - API Keys:      http://localhost:%s/api-keys\n", ServerPort)
+	log.Printf("   - API Docs:      http://localhost:%s/docs\n", ServerPort)
 	log.Printf("   - Health:        http://localhost:%s/health\n", ServerPort)
 
 	log.Println("\nService Status:")
