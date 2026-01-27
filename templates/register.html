@@ -6,7 +6,8 @@
     <title>{{ .title }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/htmx.org@2.0.4"></script>
     <style>
         *, *::before, *::after {
             margin: 0;
@@ -15,124 +16,97 @@
         }
 
         :root {
-            --slate-950: #020617;
-            --slate-900: #0f172a;
-            --slate-800: #1e293b;
-            --slate-700: #334155;
-            --slate-600: #475569;
-            --slate-400: #94a3b8;
-            --slate-300: #cbd5e1;
-            --slate-200: #e2e8f0;
-            --slate-100: #f1f5f9;
-            --cyan-400: #22d3ee;
-            --cyan-500: #06b6d4;
-            --cyan-600: #0891b2;
-            --emerald-400: #34d399;
-            --emerald-500: #10b981;
-            --red-400: #f87171;
-            --red-500: #ef4444;
+            --stone-50: #fafaf9;
+            --stone-100: #f5f5f4;
+            --stone-200: #e7e5e4;
+            --stone-300: #d6d3d1;
+            --stone-400: #a8a29e;
+            --stone-500: #78716c;
+            --stone-600: #57534e;
+            --stone-700: #44403c;
+            --stone-800: #292524;
+            --stone-900: #1c1917;
+            --amber-50: #fffbeb;
+            --amber-100: #fef3c7;
             --amber-400: #fbbf24;
             --amber-500: #f59e0b;
+            --amber-600: #d97706;
+            --teal-50: #f0fdfa;
+            --teal-500: #14b8a6;
+            --teal-600: #0d9488;
+            --rose-50: #fff1f2;
+            --rose-100: #ffe4e6;
+            --rose-500: #f43f5e;
+            --rose-600: #e11d48;
+            --shadow-subtle: 0 1px 2px rgba(0,0,0,0.04), 0 2px 4px rgba(0,0,0,0.04);
+            --shadow-soft: 0 2px 8px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+            --shadow-medium: 0 4px 12px rgba(0,0,0,0.08), 0 8px 24px rgba(0,0,0,0.06);
         }
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: var(--slate-950);
+            font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, var(--stone-100) 0%, var(--amber-50) 50%, var(--stone-100) 100%);
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 24px;
-            position: relative;
-            overflow-x: hidden;
+            color: var(--stone-800);
         }
 
-        body::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background:
-                radial-gradient(ellipse at 20% 20%, rgba(6, 182, 212, 0.15) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 80%, rgba(16, 185, 129, 0.1) 0%, transparent 50%);
-            animation: drift 20s ease-in-out infinite;
-        }
-
-        @keyframes drift {
-            0%, 100% { transform: translate(0, 0) rotate(0deg); }
-            50% { transform: translate(-2%, 2%) rotate(1deg); }
-        }
-
-        .grid-pattern {
-            position: absolute;
+        .pattern {
+            position: fixed;
             inset: 0;
-            background-image:
-                linear-gradient(rgba(34, 211, 238, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(34, 211, 238, 0.03) 1px, transparent 1px);
-            background-size: 60px 60px;
-            mask-image: radial-gradient(ellipse at center, black 0%, transparent 70%);
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d6d3d1' fill-opacity='0.3'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+            opacity: 0.5;
         }
 
         .container {
             position: relative;
-            background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.9) 100%);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(34, 211, 238, 0.1);
-            border-radius: 24px;
-            padding: 48px 40px;
+            background: white;
+            border-radius: 20px;
+            padding: 44px 40px;
             width: 100%;
-            max-width: 480px;
-            box-shadow:
-                0 0 0 1px rgba(255, 255, 255, 0.05) inset,
-                0 25px 50px -12px rgba(0, 0, 0, 0.5),
-                0 0 100px rgba(6, 182, 212, 0.1);
+            max-width: 460px;
+            box-shadow: var(--shadow-medium);
+            border: 1px solid var(--stone-200);
         }
 
         .header {
             text-align: center;
-            margin-bottom: 36px;
+            margin-bottom: 32px;
         }
 
         .logo {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 72px;
-            height: 72px;
-            background: linear-gradient(135deg, var(--cyan-500) 0%, var(--emerald-500) 100%);
-            border-radius: 20px;
-            margin-bottom: 24px;
-            position: relative;
-            box-shadow: 0 8px 32px rgba(6, 182, 212, 0.3);
-        }
-
-        .logo::before {
-            content: '';
-            position: absolute;
-            inset: 3px;
-            background: var(--slate-900);
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--amber-400) 0%, var(--amber-500) 100%);
             border-radius: 16px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-soft);
         }
 
         .logo svg {
-            position: relative;
-            width: 36px;
-            height: 36px;
-            color: var(--cyan-400);
+            width: 32px;
+            height: 32px;
+            color: white;
         }
 
         .header h1 {
-            color: var(--slate-100);
-            font-size: 28px;
-            font-weight: 700;
+            font-family: 'Outfit', sans-serif;
+            color: var(--stone-900);
+            font-size: 26px;
+            font-weight: 600;
             letter-spacing: -0.5px;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
 
         .header p {
-            color: var(--slate-400);
+            color: var(--stone-500);
             font-size: 15px;
         }
 
@@ -143,18 +117,18 @@
         label {
             display: block;
             margin-bottom: 8px;
-            color: var(--slate-300);
+            color: var(--stone-700);
             font-size: 14px;
-            font-weight: 500;
+            font-weight: 600;
         }
 
         input, select {
             width: 100%;
             padding: 14px 16px;
-            background: rgba(15, 23, 42, 0.6);
-            border: 1px solid var(--slate-700);
-            border-radius: 12px;
-            color: var(--slate-100);
+            background: var(--stone-50);
+            border: 1px solid var(--stone-300);
+            border-radius: 10px;
+            color: var(--stone-900);
             font-family: inherit;
             font-size: 15px;
             transition: all 0.2s ease;
@@ -163,30 +137,31 @@
         select {
             cursor: pointer;
             appearance: none;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='%2394a3b8'%3E%3Cpath fill-rule='evenodd' d='M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z' clip-rule='evenodd'/%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='%2378716c'%3E%3Cpath fill-rule='evenodd' d='M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z' clip-rule='evenodd'/%3E%3C/svg%3E");
             background-repeat: no-repeat;
             background-position: right 12px center;
             padding-right: 44px;
         }
 
         select option {
-            background: var(--slate-800);
-            color: var(--slate-100);
+            background: white;
+            color: var(--stone-800);
         }
 
         input::placeholder {
-            color: var(--slate-600);
+            color: var(--stone-400);
         }
 
         input:focus, select:focus {
             outline: none;
-            border-color: var(--cyan-500);
-            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.15), 0 0 20px rgba(6, 182, 212, 0.1);
+            border-color: var(--amber-500);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
         }
 
         .help-text {
             margin-top: 8px;
-            color: var(--slate-500);
+            color: var(--stone-500);
             font-size: 13px;
         }
 
@@ -199,7 +174,7 @@
         }
 
         .requirements-list li {
-            color: var(--slate-500);
+            color: var(--stone-500);
             font-size: 12px;
             display: flex;
             align-items: center;
@@ -208,21 +183,21 @@
 
         .requirements-list li::before {
             content: '';
-            width: 4px;
-            height: 4px;
-            background: var(--cyan-500);
+            width: 5px;
+            height: 5px;
+            background: var(--amber-500);
             border-radius: 50%;
             flex-shrink: 0;
         }
 
         .role-info {
-            background: rgba(6, 182, 212, 0.1);
-            border: 1px solid rgba(6, 182, 212, 0.2);
+            background: var(--teal-50);
+            border: 1px solid rgba(20, 184, 166, 0.2);
             border-radius: 10px;
             padding: 12px 14px;
             margin-top: 12px;
             font-size: 13px;
-            color: var(--cyan-400);
+            color: var(--teal-600);
             display: flex;
             align-items: flex-start;
             gap: 10px;
@@ -238,21 +213,22 @@
         .btn {
             width: 100%;
             padding: 14px 24px;
-            background: linear-gradient(135deg, var(--cyan-500) 0%, var(--cyan-600) 100%);
+            background: linear-gradient(135deg, var(--stone-800) 0%, var(--stone-900) 100%);
             color: white;
             border: none;
-            border-radius: 12px;
-            font-family: inherit;
+            border-radius: 10px;
+            font-family: 'Outfit', sans-serif;
             font-size: 15px;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.2s ease;
             margin-top: 8px;
+            box-shadow: var(--shadow-subtle);
         }
 
         .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(6, 182, 212, 0.4);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-soft);
         }
 
         .btn:active {
@@ -261,7 +237,7 @@
 
         .alert {
             padding: 14px 16px;
-            border-radius: 12px;
+            border-radius: 10px;
             margin-bottom: 24px;
             font-size: 14px;
             display: flex;
@@ -277,43 +253,67 @@
         }
 
         .alert-error {
-            background: rgba(239, 68, 68, 0.1);
-            border: 1px solid rgba(239, 68, 68, 0.2);
-            color: var(--red-400);
+            background: var(--rose-50);
+            border: 1px solid var(--rose-100);
+            color: var(--rose-600);
         }
 
         .footer {
             text-align: center;
-            margin-top: 32px;
+            margin-top: 28px;
             padding-top: 24px;
-            border-top: 1px solid var(--slate-800);
+            border-top: 1px solid var(--stone-200);
         }
 
         .footer p {
-            color: var(--slate-400);
+            color: var(--stone-500);
             font-size: 14px;
         }
 
         .footer a {
-            color: var(--cyan-400);
+            color: var(--amber-600);
             text-decoration: none;
-            font-weight: 500;
+            font-weight: 600;
             transition: color 0.2s ease;
         }
 
         .footer a:hover {
-            color: var(--cyan-500);
-            text-decoration: underline;
+            color: var(--amber-700);
+        }
+
+        .htmx-indicator {
+            display: none;
+        }
+
+        .htmx-request .htmx-indicator {
+            display: inline-flex;
+        }
+
+        .htmx-request .btn-text {
+            display: none;
+        }
+
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
         }
     </style>
 </head>
 <body>
-    <div class="grid-pattern"></div>
+    <div class="pattern"></div>
 
     <div class="container">
         <div class="header">
             <div class="logo">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                 </svg>
             </div>
@@ -330,7 +330,7 @@
         </div>
         {{ end }}
 
-        <form method="POST" action="/register">
+        <form method="POST" action="/register" hx-post="/register" hx-indicator="find .htmx-indicator">
             <div class="form-group">
                 <label for="username">Username</label>
                 <input type="text" id="username" name="username" required minlength="3" maxlength="50"
@@ -380,7 +380,10 @@
                 </div>
             </div>
 
-            <button type="submit" class="btn">Create account</button>
+            <button type="submit" class="btn">
+                <span class="btn-text">Create account</span>
+                <span class="htmx-indicator"><span class="spinner"></span></span>
+            </button>
         </form>
 
         <div class="footer">

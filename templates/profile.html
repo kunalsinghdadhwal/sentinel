@@ -6,7 +6,8 @@
     <title>{{.title}}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/htmx.org@2.0.4"></script>
     <style>
         *, *::before, *::after {
             margin: 0;
@@ -15,92 +16,92 @@
         }
 
         :root {
-            --slate-950: #020617;
-            --slate-900: #0f172a;
-            --slate-800: #1e293b;
-            --slate-700: #334155;
-            --slate-600: #475569;
-            --slate-500: #64748b;
-            --slate-400: #94a3b8;
-            --slate-300: #cbd5e1;
-            --slate-200: #e2e8f0;
-            --slate-100: #f1f5f9;
-            --cyan-400: #22d3ee;
-            --cyan-500: #06b6d4;
-            --cyan-600: #0891b2;
-            --emerald-400: #34d399;
-            --emerald-500: #10b981;
-            --red-400: #f87171;
-            --red-500: #ef4444;
+            --stone-50: #fafaf9;
+            --stone-100: #f5f5f4;
+            --stone-200: #e7e5e4;
+            --stone-300: #d6d3d1;
+            --stone-400: #a8a29e;
+            --stone-500: #78716c;
+            --stone-600: #57534e;
+            --stone-700: #44403c;
+            --stone-800: #292524;
+            --stone-900: #1c1917;
+            --amber-50: #fffbeb;
+            --amber-100: #fef3c7;
             --amber-400: #fbbf24;
             --amber-500: #f59e0b;
+            --amber-600: #d97706;
+            --teal-50: #f0fdfa;
+            --teal-500: #14b8a6;
+            --teal-600: #0d9488;
+            --rose-50: #fff1f2;
+            --rose-100: #ffe4e6;
+            --rose-500: #f43f5e;
+            --rose-600: #e11d48;
+            --emerald-50: #ecfdf5;
+            --emerald-500: #10b981;
+            --emerald-600: #059669;
+            --shadow-subtle: 0 1px 2px rgba(0,0,0,0.04), 0 2px 4px rgba(0,0,0,0.04);
+            --shadow-soft: 0 2px 8px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
         }
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: var(--slate-950);
+            font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--stone-100);
             min-height: 100vh;
-            color: var(--slate-100);
+            color: var(--stone-800);
         }
 
         .navbar {
-            background: rgba(15, 23, 42, 0.8);
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid var(--slate-800);
+            background: white;
+            border-bottom: 1px solid var(--stone-200);
             padding: 0 32px;
-            height: 72px;
+            height: 68px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             position: sticky;
             top: 0;
             z-index: 100;
+            box-shadow: var(--shadow-subtle);
         }
 
         .navbar-brand {
             display: flex;
             align-items: center;
             gap: 12px;
+            font-family: 'Outfit', sans-serif;
             font-size: 20px;
-            font-weight: 700;
-            color: var(--slate-100);
+            font-weight: 600;
+            color: var(--stone-900);
             text-decoration: none;
         }
 
         .navbar-brand .logo {
-            width: 40px;
-            height: 40px;
-            background: linear-gradient(135deg, var(--cyan-500) 0%, var(--emerald-500) 100%);
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, var(--amber-400) 0%, var(--amber-500) 100%);
             border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
-            position: relative;
-        }
-
-        .navbar-brand .logo::before {
-            content: '';
-            position: absolute;
-            inset: 2px;
-            background: var(--slate-900);
-            border-radius: 8px;
+            box-shadow: var(--shadow-subtle);
         }
 
         .navbar-brand .logo svg {
-            position: relative;
             width: 20px;
             height: 20px;
-            color: var(--cyan-400);
+            color: white;
         }
 
         .navbar-nav {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 4px;
         }
 
         .navbar-nav a {
-            color: var(--slate-400);
+            color: var(--stone-600);
             text-decoration: none;
             padding: 10px 16px;
             border-radius: 8px;
@@ -110,13 +111,13 @@
         }
 
         .navbar-nav a:hover {
-            color: var(--slate-100);
-            background: var(--slate-800);
+            color: var(--stone-900);
+            background: var(--stone-100);
         }
 
         .navbar-nav a.active {
-            color: var(--cyan-400);
-            background: rgba(6, 182, 212, 0.1);
+            color: var(--amber-600);
+            background: var(--amber-50);
         }
 
         .navbar-user {
@@ -132,21 +133,22 @@
         .user-name {
             font-weight: 600;
             font-size: 14px;
-            color: var(--slate-100);
+            color: var(--stone-800);
         }
 
         .user-role {
             font-size: 12px;
-            color: var(--cyan-400);
+            color: var(--amber-600);
             text-transform: uppercase;
             letter-spacing: 0.5px;
+            font-weight: 600;
         }
 
         .btn-logout {
-            padding: 10px 20px;
-            background: transparent;
-            color: var(--slate-400);
-            border: 1px solid var(--slate-700);
+            padding: 10px 18px;
+            background: white;
+            color: var(--stone-600);
+            border: 1px solid var(--stone-300);
             border-radius: 8px;
             text-decoration: none;
             font-size: 14px;
@@ -155,35 +157,37 @@
         }
 
         .btn-logout:hover {
-            color: var(--red-400);
-            border-color: var(--red-400);
-            background: rgba(239, 68, 68, 0.1);
+            color: var(--rose-600);
+            border-color: var(--rose-500);
+            background: var(--rose-50);
         }
 
         .main-content {
-            max-width: 900px;
+            max-width: 800px;
             margin: 0 auto;
             padding: 40px 32px;
         }
 
         .page-header {
-            margin-bottom: 32px;
+            margin-bottom: 28px;
         }
 
         .page-header h1 {
-            font-size: 28px;
-            font-weight: 700;
-            margin-bottom: 8px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--stone-900);
         }
 
         .page-header p {
-            color: var(--slate-400);
+            color: var(--stone-500);
             font-size: 15px;
         }
 
         .alert {
             padding: 14px 16px;
-            border-radius: 12px;
+            border-radius: 10px;
             margin-bottom: 24px;
             font-size: 14px;
             display: flex;
@@ -199,56 +203,59 @@
         }
 
         .alert-success {
-            background: rgba(16, 185, 129, 0.1);
+            background: var(--emerald-50);
             border: 1px solid rgba(16, 185, 129, 0.2);
-            color: var(--emerald-400);
+            color: var(--emerald-600);
         }
 
         .alert-error {
-            background: rgba(239, 68, 68, 0.1);
-            border: 1px solid rgba(239, 68, 68, 0.2);
-            color: var(--red-400);
+            background: var(--rose-50);
+            border: 1px solid var(--rose-100);
+            color: var(--rose-600);
         }
 
         .card {
-            background: var(--slate-900);
-            border: 1px solid var(--slate-800);
-            border-radius: 16px;
-            padding: 28px;
-            margin-bottom: 24px;
+            background: white;
+            border: 1px solid var(--stone-200);
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-subtle);
         }
 
         .card-header {
             display: flex;
             align-items: center;
             gap: 12px;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
             padding-bottom: 16px;
-            border-bottom: 1px solid var(--slate-800);
+            border-bottom: 1px solid var(--stone-200);
         }
 
         .card-header svg {
-            width: 22px;
-            height: 22px;
-            color: var(--cyan-400);
+            width: 20px;
+            height: 20px;
+            color: var(--amber-600);
         }
 
         .card-header h2 {
-            font-size: 18px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 16px;
             font-weight: 600;
+            color: var(--stone-900);
         }
 
         .info-grid {
             display: grid;
-            gap: 16px;
+            gap: 12px;
         }
 
         .info-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 12px 0;
-            border-bottom: 1px solid var(--slate-800);
+            padding: 10px 0;
+            border-bottom: 1px solid var(--stone-100);
         }
 
         .info-row:last-child {
@@ -257,74 +264,75 @@
         }
 
         .info-label {
-            color: var(--slate-400);
+            color: var(--stone-500);
             font-size: 14px;
         }
 
         .info-value {
             font-weight: 500;
             font-size: 14px;
-            color: var(--slate-100);
+            color: var(--stone-800);
         }
 
         .badge {
             display: inline-flex;
             align-items: center;
-            padding: 5px 12px;
+            padding: 4px 10px;
             border-radius: 20px;
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.3px;
         }
 
         .badge-success {
-            background: rgba(16, 185, 129, 0.15);
-            color: var(--emerald-400);
+            background: var(--emerald-50);
+            color: var(--emerald-600);
         }
 
         .badge-warning {
-            background: rgba(245, 158, 11, 0.15);
-            color: var(--amber-400);
+            background: var(--amber-100);
+            color: var(--amber-600);
         }
 
         .badge-info {
-            background: rgba(6, 182, 212, 0.15);
-            color: var(--cyan-400);
+            background: var(--teal-50);
+            color: var(--teal-600);
         }
 
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         .form-group label {
             display: block;
             margin-bottom: 8px;
-            color: var(--slate-300);
+            color: var(--stone-700);
             font-size: 14px;
-            font-weight: 500;
+            font-weight: 600;
         }
 
         .form-group input {
             width: 100%;
-            padding: 12px 16px;
-            background: rgba(15, 23, 42, 0.6);
-            border: 1px solid var(--slate-700);
-            border-radius: 10px;
-            color: var(--slate-100);
+            padding: 12px 14px;
+            background: var(--stone-50);
+            border: 1px solid var(--stone-300);
+            border-radius: 8px;
+            color: var(--stone-900);
             font-family: inherit;
             font-size: 14px;
             transition: all 0.2s ease;
         }
 
         .form-group input::placeholder {
-            color: var(--slate-600);
+            color: var(--stone-400);
         }
 
         .form-group input:focus {
             outline: none;
-            border-color: var(--cyan-500);
-            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.15);
+            border-color: var(--amber-500);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
         }
 
         .requirements-list {
@@ -336,7 +344,7 @@
         }
 
         .requirements-list li {
-            color: var(--slate-500);
+            color: var(--stone-500);
             font-size: 12px;
             display: flex;
             align-items: center;
@@ -347,16 +355,16 @@
             content: '';
             width: 4px;
             height: 4px;
-            background: var(--cyan-500);
+            background: var(--amber-500);
             border-radius: 50%;
             flex-shrink: 0;
         }
 
         .btn {
-            padding: 12px 24px;
+            padding: 11px 20px;
             border: none;
-            border-radius: 10px;
-            font-family: inherit;
+            border-radius: 8px;
+            font-family: 'Outfit', sans-serif;
             font-size: 14px;
             font-weight: 600;
             cursor: pointer;
@@ -364,51 +372,53 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
+            text-decoration: none;
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, var(--cyan-500) 0%, var(--cyan-600) 100%);
+            background: linear-gradient(135deg, var(--stone-800) 0%, var(--stone-900) 100%);
             color: white;
+            box-shadow: var(--shadow-subtle);
         }
 
         .btn-primary:hover {
             transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+            box-shadow: var(--shadow-soft);
         }
 
         .btn-danger {
-            background: rgba(239, 68, 68, 0.1);
-            color: var(--red-400);
-            border: 1px solid rgba(239, 68, 68, 0.2);
+            background: var(--rose-50);
+            color: var(--rose-600);
+            border: 1px solid var(--rose-100);
         }
 
         .btn-danger:hover {
-            background: rgba(239, 68, 68, 0.2);
+            background: var(--rose-100);
         }
 
         .btn-secondary {
-            background: var(--slate-800);
-            color: var(--slate-300);
-            border: 1px solid var(--slate-700);
+            background: white;
+            color: var(--stone-700);
+            border: 1px solid var(--stone-300);
         }
 
         .btn-secondary:hover {
-            background: var(--slate-700);
-            color: var(--slate-100);
+            background: var(--stone-50);
+            border-color: var(--stone-400);
         }
 
         .mfa-status {
             display: flex;
             align-items: center;
             gap: 16px;
-            padding: 16px;
-            background: rgba(15, 23, 42, 0.5);
+            padding: 14px;
+            background: var(--stone-50);
             border-radius: 10px;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         .mfa-status p {
-            color: var(--slate-400);
+            color: var(--stone-600);
             font-size: 14px;
             flex: 1;
         }
@@ -423,11 +433,11 @@
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            padding: 12px 20px;
-            background: var(--slate-800);
-            border: 1px solid var(--slate-700);
-            border-radius: 10px;
-            color: var(--slate-300);
+            padding: 11px 18px;
+            background: white;
+            border: 1px solid var(--stone-300);
+            border-radius: 8px;
+            color: var(--stone-700);
             text-decoration: none;
             font-size: 14px;
             font-weight: 500;
@@ -435,8 +445,8 @@
         }
 
         .oauth-btn:hover {
-            background: var(--slate-700);
-            color: var(--slate-100);
+            background: var(--stone-50);
+            border-color: var(--stone-400);
         }
 
         .oauth-btn svg {
@@ -448,10 +458,10 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 12px 16px;
-            background: rgba(15, 23, 42, 0.5);
+            padding: 12px 14px;
+            background: var(--stone-50);
             border-radius: 10px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         .linked-account:last-of-type {
@@ -465,9 +475,9 @@
         }
 
         .linked-account-info svg {
-            width: 24px;
-            height: 24px;
-            color: var(--slate-400);
+            width: 22px;
+            height: 22px;
+            color: var(--stone-500);
         }
 
         .linked-account-details {
@@ -478,25 +488,38 @@
         .linked-account-provider {
             font-weight: 500;
             font-size: 14px;
-            color: var(--slate-200);
+            color: var(--stone-800);
+            text-transform: capitalize;
         }
 
         .linked-account-email {
             font-size: 13px;
-            color: var(--slate-500);
+            color: var(--stone-500);
         }
 
         .divider {
             height: 1px;
-            background: var(--slate-800);
-            margin: 24px 0;
+            background: var(--stone-200);
+            margin: 20px 0;
         }
 
         .empty-state {
             text-align: center;
-            padding: 24px;
-            color: var(--slate-500);
+            padding: 20px;
+            color: var(--stone-500);
             font-size: 14px;
+        }
+
+        .htmx-indicator {
+            display: none;
+        }
+
+        .htmx-request .htmx-indicator {
+            display: inline-flex;
+        }
+
+        .htmx-request .btn-text {
+            display: none;
         }
 
         @media (max-width: 768px) {
@@ -592,7 +615,7 @@
                 </div>
                 <div class="info-row">
                     <span class="info-label">Email</span>
-                    <span class="info-value">{{if .user.Email}}{{.user.Email}}{{else}}<em style="color: var(--slate-500)">Not set</em>{{end}}</span>
+                    <span class="info-value">{{if .user.Email}}{{.user.Email}}{{else}}<em style="color: var(--stone-400)">Not set</em>{{end}}</span>
                 </div>
                 <div class="info-row">
                     <span class="info-label">Role</span>
@@ -633,7 +656,7 @@
                 </svg>
                 <h2>Update Email</h2>
             </div>
-            <form method="POST" action="/profile">
+            <form method="POST" action="/profile" hx-post="/profile" hx-swap="none">
                 <div class="form-group">
                     <label for="email">Email Address</label>
                     <input type="email" id="email" name="email" value="{{.user.Email}}" placeholder="Enter your email">
@@ -650,7 +673,7 @@
                 </svg>
                 <h2>Change Password</h2>
             </div>
-            <form method="POST" action="/profile/password">
+            <form method="POST" action="/profile/password" hx-post="/profile/password" hx-swap="none">
                 <div class="form-group">
                     <label for="current_password">Current Password</label>
                     <input type="password" id="current_password" name="current_password" required>
@@ -689,7 +712,7 @@
                 {{end}}
             </div>
             {{if .user.MFAEnabled}}
-            <form method="POST" action="/mfa/disable">
+            <form method="POST" action="/mfa/disable" hx-post="/mfa/disable" hx-swap="none">
                 <div class="form-group">
                     <label for="mfa_password">Password</label>
                     <input type="password" id="mfa_password" name="password" required>
@@ -742,10 +765,10 @@
             <div class="oauth-buttons">
                 <a href="/auth/google" class="oauth-btn">
                     <svg viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                        <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                        <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
-                        <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                        <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                        <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                        <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                        <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
                     </svg>
                     Link Google
                 </a>

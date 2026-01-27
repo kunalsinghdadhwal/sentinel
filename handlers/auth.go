@@ -55,7 +55,7 @@ type RegisterForm struct {
 
 // LoginForm represents the login form data
 type LoginForm struct {
-	Username string `form:"username" binding:"required"`
+	Email    string `form:"email" binding:"required,email"`
 	Password string `form:"password" binding:"required"`
 }
 
@@ -163,15 +163,15 @@ func (h *AuthHandler) Login(c *gin.Context) {
 	if err := c.ShouldBind(&form); err != nil {
 		c.HTML(http.StatusBadRequest, "login.html", gin.H{
 			"title": "Login - IAM Demo",
-			"error": "Please provide both username and password.",
+			"error": "Please provide both email and password.",
 		})
 		return
 	}
 
 	// Check rate limiting
-	key := c.ClientIP() + ":" + form.Username
+	key := c.ClientIP() + ":" + form.Email
 	if locked, remaining := h.LoginRateLimiter.IsLocked(key); locked {
-		h.AuditService.LogLoginFailed(c, form.Username, "rate_limited")
+		h.AuditService.LogLoginFailed(c, form.Email, "rate_limited")
 		c.HTML(http.StatusTooManyRequests, "login.html", gin.H{
 			"title": "Login - IAM Demo",
 			"error": fmt.Sprintf("Too many failed attempts. Please try again in %d minutes.", int(remaining.Minutes())+1),
@@ -180,20 +180,20 @@ func (h *AuthHandler) Login(c *gin.Context) {
 	}
 
 	// Find user
-	user, err := h.UserRepo.FindByUsername(form.Username)
+	user, err := h.UserRepo.FindByEmail(form.Email)
 	if err != nil {
 		h.LoginRateLimiter.RecordFailure(key)
-		h.AuditService.LogLoginFailed(c, form.Username, "user_not_found")
+		h.AuditService.LogLoginFailed(c, form.Email, "user_not_found")
 		c.HTML(http.StatusUnauthorized, "login.html", gin.H{
 			"title": "Login - IAM Demo",
-			"error": "Invalid username or password.",
+			"error": "Invalid email or password.",
 		})
 		return
 	}
 
 	// Check if account is active
 	if !user.IsActive {
-		h.AuditService.LogLoginFailed(c, form.Username, "account_deactivated")
+		h.AuditService.LogLoginFailed(c, form.Email, "account_deactivated")
 		c.HTML(http.StatusForbidden, "login.html", gin.H{
 			"title": "Login - IAM Demo",
 			"error": "Your account has been deactivated. Please contact support.",
@@ -204,10 +204,10 @@ func (h *AuthHandler) Login(c *gin.Context) {
 	// Verify password
 	if err := bcrypt.CompareHashAndPassword([]byte(user.Password), []byte(form.Password)); err != nil {
 		h.LoginRateLimiter.RecordFailure(key)
-		h.AuditService.LogLoginFailed(c, form.Username, "invalid_password")
+		h.AuditService.LogLoginFailed(c, form.Email, "invalid_password")
 		c.HTML(http.StatusUnauthorized, "login.html", gin.H{
 			"title": "Login - IAM Demo",
-			"error": "Invalid username or password.",
+			"error": "Invalid email or password.",
 		})
 		return
 	}
@@ -218,7 +218,7 @@ func (h *AuthHandler) Login(c *gin.Context) {
 		if err == nil && mfa.Enabled {
 			// Set pending MFA cookie and redirect
 			c.SetCookie("mfa_pending", fmt.Sprintf("%d", user.ID), 600, "/", "", false, true)
-			c.Redirect(http.StatusSeeOther, "/mfa/verify")
+			htmxRedirect(c, "/mfa/verify")
 			return
 		}
 	}
@@ -229,7 +229,17 @@ func (h *AuthHandler) Login(c *gin.Context) {
 	h.AuditService.LogLogin(c, user.ID, user.Username)
 	h.UserRepo.UpdateLastLogin(user.ID, c.ClientIP())
 
-	c.Redirect(http.StatusSeeOther, "/dashboard")
+	htmxRedirect(c, "/dashboard")
+}
+
+// htmxRedirect handles redirects for both HTMX and regular requests
+func htmxRedirect(c *gin.Context, url string) {
+	if c.GetHeader("HX-Request") == "true" {
+		c.Header("HX-Redirect", url)
+		c.Status(http.StatusOK)
+		return
+	}
+	c.Redirect(http.StatusSeeOther, url)
 }
 
 func (h *AuthHandler) createSession(c *gin.Context, user *models.User) {

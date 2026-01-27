@@ -180,7 +180,7 @@ func TestLoginInvalidCredentials(t *testing.T) {
 	router.POST("/login", handler.Login)
 
 	form := url.Values{}
-	form.Add("username", "nonexistent")
+	form.Add("email", "nonexistent@example.com")
 	form.Add("password", "wrongpassword")
 
 	req, _ := http.NewRequest("POST", "/login", strings.NewReader(form.Encode()))
