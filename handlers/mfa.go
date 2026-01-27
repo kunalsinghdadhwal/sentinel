@@ -1,7 +1,7 @@
 package handlers
 
 import (
-	"encoding/base32"
+	"encoding/base64"
 	"log"
 	"net/http"
 	"strings"
@@ -333,7 +333,7 @@ func (h *MFAHandler) verifyBackupCode(mfa *models.UserMFA, code string) bool {
 }
 
 func base64Encode(data []byte) string {
-	return "data:image/png;base64," + base32.StdEncoding.EncodeToString(data)
+	return "data:image/png;base64," + base64.StdEncoding.EncodeToString(data)
 }
 
 func formatSecret(secret string) string {

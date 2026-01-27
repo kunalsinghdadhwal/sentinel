@@ -11,6 +11,7 @@ import (
 
 // JWTClaims must match the structure in handlers package
 type JWTClaims struct {
+	UserID   uint   `json:"user_id"`
 	Username string `json:"username"`
 	Role     string `json:"role"`
 	jwt.RegisteredClaims
@@ -90,6 +91,7 @@ func AuthMiddleware(jwtSecret []byte) gin.HandlerFunc {
 
 		// Set user info in context for use by handlers
 		// This makes identity and role available throughout the request lifecycle
+		c.Set("user_id", claims.UserID)
 		c.Set("username", claims.Username)
 		c.Set("role", claims.Role)
 		

@@ -4,202 +4,359 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ .title }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
-        * {
+        *, *::before, *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-        
+
+        :root {
+            --slate-950: #020617;
+            --slate-900: #0f172a;
+            --slate-800: #1e293b;
+            --slate-700: #334155;
+            --slate-600: #475569;
+            --slate-400: #94a3b8;
+            --slate-300: #cbd5e1;
+            --slate-200: #e2e8f0;
+            --slate-100: #f1f5f9;
+            --cyan-400: #22d3ee;
+            --cyan-500: #06b6d4;
+            --cyan-600: #0891b2;
+            --emerald-400: #34d399;
+            --emerald-500: #10b981;
+            --red-400: #f87171;
+            --red-500: #ef4444;
+            --amber-400: #fbbf24;
+        }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--slate-950);
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
         }
-        
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background:
+                radial-gradient(ellipse at 20% 20%, rgba(6, 182, 212, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(16, 185, 129, 0.1) 0%, transparent 50%);
+            animation: drift 20s ease-in-out infinite;
+        }
+
+        @keyframes drift {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-2%, 2%) rotate(1deg); }
+        }
+
+        .grid-pattern {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(34, 211, 238, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(34, 211, 238, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(ellipse at center, black 0%, transparent 70%);
+        }
+
         .container {
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-            padding: 40px;
+            position: relative;
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.9) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(34, 211, 238, 0.1);
+            border-radius: 24px;
+            padding: 48px 40px;
             width: 100%;
-            max-width: 420px;
+            max-width: 440px;
+            box-shadow:
+                0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+                0 25px 50px -12px rgba(0, 0, 0, 0.5),
+                0 0 100px rgba(6, 182, 212, 0.1);
         }
-        
+
         .header {
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 36px;
         }
-        
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 72px;
+            height: 72px;
+            background: linear-gradient(135deg, var(--cyan-500) 0%, var(--emerald-500) 100%);
+            border-radius: 20px;
+            margin-bottom: 24px;
+            position: relative;
+            box-shadow: 0 8px 32px rgba(6, 182, 212, 0.3);
+        }
+
+        .logo::before {
+            content: '';
+            position: absolute;
+            inset: 3px;
+            background: var(--slate-900);
+            border-radius: 16px;
+        }
+
+        .logo svg {
+            position: relative;
+            width: 36px;
+            height: 36px;
+            color: var(--cyan-400);
+        }
+
         .header h1 {
-            color: #333;
+            color: var(--slate-100);
             font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
             margin-bottom: 8px;
         }
-        
+
         .header p {
-            color: #666;
-            font-size: 14px;
+            color: var(--slate-400);
+            font-size: 15px;
+            font-weight: 400;
         }
-        
-        .logo {
-            font-size: 48px;
-            margin-bottom: 15px;
-        }
-        
+
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 24px;
         }
-        
+
         label {
             display: block;
             margin-bottom: 8px;
-            color: #333;
-            font-weight: 500;
+            color: var(--slate-300);
             font-size: 14px;
+            font-weight: 500;
         }
-        
+
         input {
             width: 100%;
-            padding: 12px 16px;
-            border: 2px solid #e0e0e0;
-            border-radius: 8px;
-            font-size: 14px;
-            transition: all 0.3s;
+            padding: 14px 16px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--slate-700);
+            border-radius: 12px;
+            color: var(--slate-100);
+            font-family: inherit;
+            font-size: 15px;
+            transition: all 0.2s ease;
         }
-        
+
+        input::placeholder {
+            color: var(--slate-600);
+        }
+
         input:focus {
             outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            border-color: var(--cyan-500);
+            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.15), 0 0 20px rgba(6, 182, 212, 0.1);
         }
-        
+
         .btn {
             width: 100%;
-            padding: 14px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 14px 24px;
+            background: linear-gradient(135deg, var(--cyan-500) 0%, var(--cyan-600) 100%);
             color: white;
             border: none;
-            border-radius: 8px;
-            font-size: 16px;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 15px;
             font-weight: 600;
             cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
         }
-        
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent 0%, rgba(255,255,255,0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
         .btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+            box-shadow: 0 8px 24px rgba(6, 182, 212, 0.4);
         }
-        
+
+        .btn:hover::before {
+            opacity: 1;
+        }
+
         .btn:active {
             transform: translateY(0);
         }
-        
-        .error {
-            background: #fee;
-            border: 2px solid #fcc;
-            color: #c33;
-            padding: 12px 16px;
-            border-radius: 8px;
-            margin-bottom: 20px;
+
+        .alert {
+            padding: 14px 16px;
+            border-radius: 12px;
+            margin-bottom: 24px;
             font-size: 14px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
         }
-        
-        .success {
-            background: #efe;
-            border: 2px solid #cfc;
-            color: #3c3;
-            padding: 12px 16px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            font-size: 14px;
+
+        .alert svg {
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+            margin-top: 1px;
         }
-        
+
+        .alert-error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            color: var(--red-400);
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            color: var(--emerald-400);
+        }
+
         .footer {
             text-align: center;
-            margin-top: 24px;
-            color: #666;
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid var(--slate-800);
+        }
+
+        .footer p {
+            color: var(--slate-400);
             font-size: 14px;
         }
-        
+
         .footer a {
-            color: #667eea;
+            color: var(--cyan-400);
             text-decoration: none;
-            font-weight: 600;
+            font-weight: 500;
+            transition: color 0.2s ease;
         }
-        
+
         .footer a:hover {
+            color: var(--cyan-500);
             text-decoration: underline;
+        }
+
+        .forgot-link {
+            display: block;
+            text-align: right;
+            margin-top: 8px;
+            margin-bottom: 24px;
+        }
+
+        .forgot-link a {
+            color: var(--slate-400);
+            font-size: 13px;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .forgot-link a:hover {
+            color: var(--cyan-400);
         }
     </style>
     <script>
-        // Display success message if redirected after registration
         window.onload = function() {
             const urlParams = new URLSearchParams(window.location.search);
+            const form = document.querySelector('form');
+
             if (urlParams.get('registered') === 'true') {
-                const successDiv = document.createElement('div');
-                successDiv.className = 'success';
-                successDiv.innerHTML = 'Registration successful! Please log in.';
-                document.querySelector('form').insertAdjacentElement('beforebegin', successDiv);
+                insertAlert('success', 'Registration successful! Please log in.');
             }
             if (urlParams.get('logout') === 'true') {
-                const successDiv = document.createElement('div');
-                successDiv.className = 'success';
-                successDiv.innerHTML = 'You have been logged out successfully.';
-                document.querySelector('form').insertAdjacentElement('beforebegin', successDiv);
+                insertAlert('success', 'You have been logged out successfully.');
             }
             if (urlParams.get('error') === 'auth_required') {
-                const errorDiv = document.createElement('div');
-                errorDiv.className = 'error';
-                errorDiv.innerHTML = 'Please log in to access that page.';
-                document.querySelector('form').insertAdjacentElement('beforebegin', errorDiv);
+                insertAlert('error', 'Please log in to access that page.');
             }
             if (urlParams.get('error') === 'session_expired') {
-                const errorDiv = document.createElement('div');
-                errorDiv.className = 'error';
-                errorDiv.innerHTML = 'Your session has expired. Please log in again.';
-                document.querySelector('form').insertAdjacentElement('beforebegin', errorDiv);
+                insertAlert('error', 'Your session has expired. Please log in again.');
+            }
+            if (urlParams.get('password_reset') === 'true') {
+                insertAlert('success', 'Password reset successfully! Please log in with your new password.');
+            }
+
+            function insertAlert(type, message) {
+                const alertDiv = document.createElement('div');
+                alertDiv.className = 'alert alert-' + type;
+                const icon = type === 'success'
+                    ? '<svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>'
+                    : '<svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>';
+                alertDiv.innerHTML = icon + '<span>' + message + '</span>';
+                form.insertAdjacentElement('beforebegin', alertDiv);
             }
         };
     </script>
 </head>
 <body>
+    <div class="grid-pattern"></div>
+
     <div class="container">
         <div class="header">
-            <div class="logo">IAM</div>
-            <h1>Welcome Back</h1>
-            <p>Simple IAM Demo - Login</p>
+            <div class="logo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+            </div>
+            <h1>Welcome back</h1>
+            <p>Sign in to your Sentinel account</p>
         </div>
-        
+
         {{ if .error }}
-        <div class="error">
-            {{ .error }}
+        <div class="alert alert-error">
+            <svg viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+            </svg>
+            <span>{{ .error }}</span>
         </div>
         {{ end }}
-        
+
         <form method="POST" action="/login">
             <div class="form-group">
                 <label for="username">Username</label>
-                <input type="text" id="username" name="username" required 
+                <input type="text" id="username" name="username" required
                        placeholder="Enter your username" autocomplete="username">
             </div>
-            
+
             <div class="form-group">
                 <label for="password">Password</label>
-                <input type="password" id="password" name="password" required 
+                <input type="password" id="password" name="password" required
                        placeholder="Enter your password" autocomplete="current-password">
             </div>
-            
-            <button type="submit" class="btn">Login</button>
+
+            <div class="forgot-link">
+                <a href="/forgot-password">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="btn">Sign in</button>
         </form>
-        
+
         <div class="footer">
-            Don't have an account? <a href="/register">Register here</a>
+            <p>Don't have an account? <a href="/register">Create one</a></p>
         </div>
     </div>
 </body>
