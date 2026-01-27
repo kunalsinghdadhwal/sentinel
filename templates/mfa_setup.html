@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.title}}</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        .container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 500px;
+        }
+        h1 { text-align: center; margin-bottom: 0.5rem; color: #333; }
+        .subtitle { text-align: center; color: #666; margin-bottom: 2rem; }
+        .step { margin-bottom: 2rem; }
+        .step-title { font-weight: 600; margin-bottom: 1rem; color: #333; display: flex; align-items: center; gap: 0.5rem; }
+        .step-number { background: #667eea; color: white; width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.875rem; }
+        .qr-container { text-align: center; margin: 1.5rem 0; }
+        .qr-container img { max-width: 200px; border: 1px solid #eee; padding: 10px; border-radius: 10px; }
+        .secret-key { background: #f7fafc; padding: 1rem; border-radius: 5px; font-family: monospace; font-size: 1rem; text-align: center; margin: 1rem 0; word-break: break-all; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; color: #555; }
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1.25rem;
+            text-align: center;
+            letter-spacing: 0.5rem;
+        }
+        .form-group input:focus { outline: none; border-color: #667eea; }
+        .btn {
+            width: 100%;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            background: #667eea;
+            color: white;
+            transition: background 0.3s;
+        }
+        .btn:hover { background: #5a6fd6; }
+        .btn-secondary { background: #718096; }
+        .btn-secondary:hover { background: #4a5568; }
+        .alert { padding: 1rem; border-radius: 5px; margin-bottom: 1rem; }
+        .alert-success { background: #c6f6d5; color: #276749; }
+        .alert-error { background: #fed7d7; color: #c53030; }
+        .alert-warning { background: #feebc8; color: #c05621; }
+        .backup-codes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; margin: 1rem 0; }
+        .backup-codes code { background: #f7fafc; padding: 0.5rem; border-radius: 3px; text-align: center; font-family: monospace; }
+        .links { text-align: center; margin-top: 1.5rem; }
+        .links a { color: #667eea; text-decoration: none; }
+        .links a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        {{if .success}}
+        <h1>MFA Enabled!</h1>
+        <div class="alert alert-success">Two-factor authentication has been enabled for your account.</div>
+
+        <div class="alert alert-warning">
+            <strong>Save your backup codes!</strong><br>
+            These codes can be used if you lose access to your authenticator app. Each code can only be used once.
+        </div>
+
+        <div class="backup-codes">
+            {{range .backupCodes}}
+            <code>{{.}}</code>
+            {{end}}
+        </div>
+
+        <p style="text-align: center; color: #666; margin: 1rem 0;">
+            Store these codes in a safe place. They won't be shown again.
+        </p>
+
+        <a href="/profile" class="btn">Back to Profile</a>
+        {{else}}
+        <h1>Enable Two-Factor Authentication</h1>
+        <p class="subtitle">Secure your account with an authenticator app</p>
+
+        {{if .error}}
+        <div class="alert alert-error">{{.error}}</div>
+        {{end}}
+
+        <div class="step">
+            <div class="step-title"><span class="step-number">1</span> Scan QR Code</div>
+            <p style="color: #666; margin-bottom: 1rem;">Open your authenticator app (Google Authenticator, Authy, etc.) and scan this QR code:</p>
+            <div class="qr-container">
+                {{if .qrCode}}
+                <img src="{{.qrCode}}" alt="QR Code">
+                {{end}}
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-title"><span class="step-number">2</span> Or Enter Manually</div>
+            <p style="color: #666; margin-bottom: 0.5rem;">If you can't scan the QR code, enter this secret key:</p>
+            <div class="secret-key">{{.manualEntry}}</div>
+        </div>
+
+        <div class="step">
+            <div class="step-title"><span class="step-number">3</span> Verify Code</div>
+            <p style="color: #666; margin-bottom: 1rem;">Enter the 6-digit code from your authenticator app:</p>
+            <form method="POST" action="/mfa/enable">
+                <div class="form-group">
+                    <input type="text" name="code" maxlength="6" pattern="[0-9]{6}" required placeholder="000000" autocomplete="off">
+                </div>
+                <button type="submit" class="btn">Enable MFA</button>
+            </form>
+        </div>
+
+        <div class="links">
+            <a href="/profile">Cancel</a>
+        </div>
+        {{end}}
+    </div>
+</body>
+</html>

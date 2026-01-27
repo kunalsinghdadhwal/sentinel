@@ -1,7 +1,7 @@
 package handlers
 
 import (
-	"iam-demo/models"
+	"github.com/kunalsinghdadhwal/sentinel/models"
 	"log"
 	"net/http"
 	"time"

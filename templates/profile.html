@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.title}}</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .navbar {
+            background: rgba(255,255,255,0.95);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .navbar-brand { font-weight: bold; font-size: 1.5rem; color: #667eea; }
+        .navbar-nav { display: flex; gap: 1rem; align-items: center; }
+        .navbar-nav a { text-decoration: none; color: #333; padding: 0.5rem 1rem; border-radius: 5px; }
+        .navbar-nav a:hover { background: #f0f0f0; }
+        .container { max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .card-title { font-size: 1.25rem; margin-bottom: 1.5rem; color: #333; border-bottom: 2px solid #667eea; padding-bottom: 0.5rem; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; color: #555; }
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        .form-group input:focus { outline: none; border-color: #667eea; box-shadow: 0 0 0 2px rgba(102,126,234,0.2); }
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        .btn-primary { background: #667eea; color: white; }
+        .btn-primary:hover { background: #5a6fd6; }
+        .btn-danger { background: #e53e3e; color: white; }
+        .btn-danger:hover { background: #c53030; }
+        .btn-secondary { background: #718096; color: white; }
+        .btn-secondary:hover { background: #4a5568; }
+        .alert { padding: 1rem; border-radius: 5px; margin-bottom: 1rem; }
+        .alert-success { background: #c6f6d5; color: #276749; }
+        .alert-error { background: #fed7d7; color: #c53030; }
+        .info-row { display: flex; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid #eee; }
+        .info-row:last-child { border-bottom: none; }
+        .info-label { color: #666; }
+        .info-value { font-weight: 500; }
+        .badge { display: inline-block; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.875rem; }
+        .badge-success { background: #c6f6d5; color: #276749; }
+        .badge-warning { background: #feebc8; color: #c05621; }
+        .badge-info { background: #bee3f8; color: #2b6cb0; }
+        .requirements-list { list-style: none; padding: 0; margin-top: 0.5rem; }
+        .requirements-list li { padding: 0.25rem 0; color: #666; font-size: 0.875rem; }
+        .requirements-list li::before { content: "•"; margin-right: 0.5rem; color: #667eea; }
+        .section-divider { margin: 2rem 0; border-top: 1px solid #eee; }
+        .mfa-status { display: flex; align-items: center; gap: 1rem; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">IAM Demo</div>
+        <div class="navbar-nav">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/profile">Profile</a>
+            <a href="/api-keys">API Keys</a>
+            <span>{{.username}} ({{.role}})</span>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        {{if .error}}
+        <div class="alert alert-error">{{.error}}</div>
+        {{end}}
+
+        {{if eq (index . "updated") "true"}}
+        <div class="alert alert-success">Profile updated successfully!</div>
+        {{end}}
+
+        {{if eq (index . "password_changed") "true"}}
+        <div class="alert alert-success">Password changed successfully!</div>
+        {{end}}
+
+        <!-- Account Information -->
+        <div class="card">
+            <h2 class="card-title">Account Information</h2>
+            <div class="info-row">
+                <span class="info-label">Username</span>
+                <span class="info-value">{{.user.Username}}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Email</span>
+                <span class="info-value">{{if .user.Email}}{{.user.Email}}{{else}}<em>Not set</em>{{end}}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Role</span>
+                <span class="badge badge-info">{{.user.Role}}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Email Verified</span>
+                {{if .user.EmailVerified}}
+                <span class="badge badge-success">Verified</span>
+                {{else}}
+                <span class="badge badge-warning">Not Verified</span>
+                {{end}}
+            </div>
+            <div class="info-row">
+                <span class="info-label">Account Status</span>
+                {{if .user.IsActive}}
+                <span class="badge badge-success">Active</span>
+                {{else}}
+                <span class="badge badge-warning">Deactivated</span>
+                {{end}}
+            </div>
+            <div class="info-row">
+                <span class="info-label">Active Sessions</span>
+                <span class="info-value">{{.sessionCount}}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">API Keys</span>
+                <span class="info-value">{{.apiKeyCount}}</span>
+            </div>
+        </div>
+
+        <!-- Update Email -->
+        <div class="card">
+            <h2 class="card-title">Update Email</h2>
+            <form method="POST" action="/profile">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" value="{{.user.Email}}" placeholder="Enter your email">
+                </div>
+                <button type="submit" class="btn btn-primary">Update Email</button>
+            </form>
+        </div>
+
+        <!-- Change Password -->
+        <div class="card">
+            <h2 class="card-title">Change Password</h2>
+            <form method="POST" action="/profile/password">
+                <div class="form-group">
+                    <label for="current_password">Current Password</label>
+                    <input type="password" id="current_password" name="current_password" required>
+                </div>
+                <div class="form-group">
+                    <label for="new_password">New Password</label>
+                    <input type="password" id="new_password" name="new_password" required minlength="8">
+                    <ul class="requirements-list">
+                        {{range .passwordRequirements}}
+                        <li>{{.}}</li>
+                        {{end}}
+                    </ul>
+                </div>
+                <div class="form-group">
+                    <label for="confirm_password">Confirm New Password</label>
+                    <input type="password" id="confirm_password" name="confirm_password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Change Password</button>
+            </form>
+        </div>
+
+        <!-- MFA Settings -->
+        <div class="card">
+            <h2 class="card-title">Two-Factor Authentication (MFA)</h2>
+            <div class="mfa-status">
+                {{if .user.MFAEnabled}}
+                <span class="badge badge-success">Enabled</span>
+                <p>Your account is protected with two-factor authentication.</p>
+                {{else}}
+                <span class="badge badge-warning">Disabled</span>
+                <p>Add an extra layer of security to your account.</p>
+                {{end}}
+            </div>
+            <div class="section-divider"></div>
+            {{if .user.MFAEnabled}}
+            <form method="POST" action="/mfa/disable" style="display: inline-block;">
+                <div class="form-group">
+                    <label for="mfa_password">Password</label>
+                    <input type="password" id="mfa_password" name="password" required>
+                </div>
+                <div class="form-group">
+                    <label for="mfa_code">MFA Code</label>
+                    <input type="text" id="mfa_code" name="code" required maxlength="6" pattern="[0-9]{6}">
+                </div>
+                <button type="submit" class="btn btn-danger">Disable MFA</button>
+            </form>
+            {{else}}
+            <a href="/mfa/setup" class="btn btn-primary">Enable MFA</a>
+            {{end}}
+        </div>
+
+        <!-- Linked Accounts -->
+        <div class="card">
+            <h2 class="card-title">Linked Accounts</h2>
+            {{if .oauthAccounts}}
+            {{range .oauthAccounts}}
+            <div class="info-row">
+                <span class="info-label">{{.Provider}}</span>
+                <span class="info-value">{{.Email}}</span>
+            </div>
+            {{end}}
+            {{else}}
+            <p style="color: #666;">No external accounts linked.</p>
+            {{end}}
+            <div class="section-divider"></div>
+            <a href="/auth/google" class="btn btn-secondary" style="margin-right: 0.5rem;">Link Google</a>
+            <a href="/auth/github" class="btn btn-secondary">Link GitHub</a>
+        </div>
+    </div>
+</body>
+</html>

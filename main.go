@@ -1,9 +1,9 @@
 package main
 
 import (
-	"iam-demo/handlers"
-	"iam-demo/middleware"
-	"iam-demo/models"
+	"github.com/kunalsinghdadhwal/sentinel/handlers"
+	"github.com/kunalsinghdadhwal/sentinel/middleware"
+	"github.com/kunalsinghdadhwal/sentinel/models"
 	"log"
 	"os"
 

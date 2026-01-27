@@ -1,11 +1,19 @@
-module iam-demo
+module github.com/kunalsinghdadhwal/sentinel
 
 go 1.20
 
 require (
+	github.com/gin-contrib/cors v1.5.0
 	github.com/gin-gonic/gin v1.9.1
 	github.com/golang-jwt/jwt/v5 v5.2.0
+	github.com/google/uuid v1.4.0
+	github.com/pquerna/otp v1.4.0
+	github.com/resend/resend-go/v2 v2.6.0
+	github.com/skip2/go-qrcode v0.0.0-20200617195104-da1b6568686e
+	github.com/stretchr/testify v1.8.4
+	github.com/ulule/limiter/v3 v3.11.2
 	golang.org/x/crypto v0.17.0
+	golang.org/x/oauth2 v0.15.0
 	gorm.io/driver/sqlite v1.6.0
 	gorm.io/gorm v1.30.0
 )
